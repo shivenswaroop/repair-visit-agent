@@ -4,6 +4,18 @@ A small LangGraph system that calls tomorrow’s repair customers, confirms the 
 
 This repository uses **mock data only**. Calls are a text/IVR simulation. Do not place real calls except to your own phone or numbers whose owners agreed.
 
+## Submission pack
+
+| Item | Where |
+| --- | --- |
+| Code, README, setup | this repository |
+| Flow diagram | `docs/FLOW.md` |
+| Integration design | `docs/INTEGRATION.md` |
+| 8 test-case results | `docs/TEST_RESULTS.md` |
+| 10 JSONL samples | `data/sft_examples.jsonl` |
+| Successful LangSmith trace | [confirm + details, visit V09](https://aws.smith.langchain.com/public/bd4b09e3-6154-4a36-8b07-b3f642f49174/r) |
+| Failed / handoff LangSmith trace | [unknown repair cost, visit V07](https://aws.smith.langchain.com/public/cb3f77eb-4565-4a22-a809-3f9246352e15/r) |
+
 ## What it does
 
 1. **Calling agent** plays: “Press 1 to confirm tomorrow’s visit, 2 to cancel, 3 to reschedule.” Every outcome is saved, including no answer and a wrong key.
@@ -75,10 +87,10 @@ Results are written to `outputs/test_results.json`.
 
 ## LangSmith
 
-Set `LANGCHAIN_TRACING_V2=true` and `LANGCHAIN_API_KEY`. After a run, open the `repair-visit-agent` project and share:
+Set `LANGCHAIN_TRACING_V2=true` and `LANGCHAIN_API_KEY`. Shared traces from this submission:
 
-- one successful trace, for example a clean confirm + details path
-- one failed or handoff trace, for example case 7 or case 6
+- Successful path, visit V09 confirmed with details: https://aws.smith.langchain.com/public/bd4b09e3-6154-4a36-8b07-b3f642f49174/r
+- Failed / handoff path, visit V07 asked for a repair cost that is not in the FAQ: https://aws.smith.langchain.com/public/cb3f77eb-4565-4a22-a809-3f9246352e15/r
 
 ## Fine-tuning samples
 
@@ -92,4 +104,4 @@ Set `LANGCHAIN_TRACING_V2=true` and `LANGCHAIN_API_KEY`. After a run, open the `
 
 ## Stack
 
-LangGraph · LangChain · Chroma RAG · LangSmith · FastAPI · PostgreSQL · MongoDB
+LangGraph · LangChain · RAG · LangSmith · FastAPI · PostgreSQL · MongoDB
