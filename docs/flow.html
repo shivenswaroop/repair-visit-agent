@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Agent flow · HomeFix Care</title>
+    <link rel="stylesheet" href="/static/styles.css" />
+    <style>
+      .steps { margin: 0; padding-left: 1.2rem; line-height: 1.6; }
+      a { color: #0f5c56; }
+    </style>
+  </head>
+  <body>
+    <header class="top">
+      <div>
+        <p class="eyebrow">LangGraph</p>
+        <h1>Visit confirmation flow</h1>
+      </div>
+      <a href="/" style="color:#f8f1e7">Back to desk</a>
+    </header>
+    <section class="panel">
+      <ol class="steps">
+        <li><b>Calling agent.</b> Says “Press 1 to confirm, 2 to cancel, 3 to reschedule.” Saves every reply, including no answer and a wrong key.</li>
+        <li><b>Route.</b> Confirm or reschedule goes to the detail agent. A question goes to RAG. Cancel or no answer goes to the decision agent. Wrong key, do-not-call, urgent, or unclear speech goes to a human.</li>
+        <li><b>Detail agent.</b> Turns Hindi or English speech into JSON. Vague time, burning smell, or do-not-call goes to a human.</li>
+        <li><b>RAG.</b> Answers only from the FAQ and price list. If the answer is missing, it says so and hands off.</li>
+        <li><b>Decision agent.</b> Keeps confirmed slots, frees cancelled slots, fills the waiting list, and refuses a slot that is already booked. Each choice has a one-line reason.</li>
+      </ol>
+      <p>State carries visit identity, transcript, extracted JSON, RAG result, and the human flag. Conditional edges choose the next node. Human handoff is a first-class terminal node, not an afterthought.</p>
+    </section>
+  </body>
+</html>

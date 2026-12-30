@@ -1,0 +1,14 @@
+.venv/
+__pycache__/
+*.pyc
+.env
+.chroma/
+.runtime/
+outputs/*.json
+!outputs/.gitkeep
+.langsmith/
+*.log
+.DS_Store
+node_modules/
+*.tgz
+*.jar

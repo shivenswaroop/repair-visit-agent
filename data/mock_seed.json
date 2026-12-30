@@ -1,0 +1,42 @@
+{
+  "visit_date": "2026-12-30",
+  "technicians": [
+    {"id": "T1", "name": "Asha Verma", "phone": "9000000001", "skills": ["washer", "fridge"]},
+    {"id": "T2", "name": "Rohit Shah", "phone": "9000000002", "skills": ["ac", "microwave"]},
+    {"id": "T3", "name": "Imran Qureshi", "phone": "9000000003", "skills": ["washer", "ac", "fridge"]}
+  ],
+  "customers": [
+    {"id": "C01", "name": "Neha Kapoor", "phone": "9810000001", "language": "en", "address": "12 Lake View, Andheri"},
+    {"id": "C02", "name": "Suresh Iyer", "phone": "9810000002", "language": "en", "address": "44 Palm Grove, Bandra"},
+    {"id": "C03", "name": "Meera Joshi", "phone": "9810000003", "language": "hi", "address": "8 Hill Road, Powai"},
+    {"id": "C04", "name": "Arjun Patel", "phone": "9810000004", "language": "en", "address": "21 Station Road, Dadar"},
+    {"id": "C05", "name": "Fatima Khan", "phone": "9810000005", "language": "hi", "address": "3 Market Lane, Kurla"},
+    {"id": "C06", "name": "Vikram Rao", "phone": "9810000006", "language": "en", "address": "90 Beach Road, Juhu"},
+    {"id": "C07", "name": "Pooja Nair", "phone": "9810000007", "language": "en", "address": "17 Garden Estate, Goregaon"},
+    {"id": "C08", "name": "Karan Malhotra", "phone": "9810000008", "language": "en", "address": "5 Linking Road, Santacruz"},
+    {"id": "C09", "name": "Ananya Das", "phone": "9810000009", "language": "en", "address": "66 SV Road, Borivali"},
+    {"id": "C10", "name": "Rahul Mehta", "phone": "9810000010", "language": "hi", "address": "11 Carter Road, Bandra"},
+    {"id": "W01", "name": "Divya Sharma", "phone": "9820000001", "language": "en", "address": "2 Orchid Heights, Andheri"},
+    {"id": "W02", "name": "Mohit Bansal", "phone": "9820000002", "language": "hi", "address": "19 Lotus Park, Powai"},
+    {"id": "W03", "name": "Sana Ali", "phone": "9820000003", "language": "en", "address": "7 Crystal Tower, Worli"},
+    {"id": "W04", "name": "Nikhil Jain", "phone": "9820000004", "language": "en", "address": "28 Green Acres, Malad"}
+  ],
+  "visits": [
+    {"id": "V01", "customer_id": "C01", "technician_id": "T1", "slot": "09:00-11:00", "appliance": "washing machine"},
+    {"id": "V02", "customer_id": "C02", "technician_id": "T1", "slot": "11:00-13:00", "appliance": "refrigerator"},
+    {"id": "V03", "customer_id": "C03", "technician_id": "T1", "slot": "13:00-15:00", "appliance": "washing machine"},
+    {"id": "V04", "customer_id": "C04", "technician_id": "T1", "slot": "15:00-17:00", "appliance": "refrigerator"},
+    {"id": "V05", "customer_id": "C05", "technician_id": "T2", "slot": "09:00-11:00", "appliance": "air conditioner"},
+    {"id": "V06", "customer_id": "C06", "technician_id": "T2", "slot": "11:00-13:00", "appliance": "microwave"},
+    {"id": "V07", "customer_id": "C07", "technician_id": "T2", "slot": "13:00-15:00", "appliance": "air conditioner"},
+    {"id": "V08", "customer_id": "C08", "technician_id": "T2", "slot": "15:00-17:00", "appliance": "microwave"},
+    {"id": "V09", "customer_id": "C09", "technician_id": "T3", "slot": "09:00-11:00", "appliance": "refrigerator"},
+    {"id": "V10", "customer_id": "C10", "technician_id": "T3", "slot": "11:00-13:00", "appliance": "washing machine"}
+  ],
+  "waiting_list": [
+    {"id": "WL1", "customer_id": "W01", "preferred_slot": "09:00-11:00", "appliance": "washing machine", "priority": 1},
+    {"id": "WL2", "customer_id": "W02", "preferred_slot": "13:00-15:00", "appliance": "air conditioner", "priority": 2},
+    {"id": "WL3", "customer_id": "W03", "preferred_slot": "11:00-13:00", "appliance": "refrigerator", "priority": 3},
+    {"id": "WL4", "customer_id": "W04", "preferred_slot": "15:00-17:00", "appliance": "microwave", "priority": 4}
+  ]
+}

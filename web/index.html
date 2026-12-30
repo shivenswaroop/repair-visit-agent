@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>HomeFix Care · Visit Confirmation Desk</title>
+    <link rel="stylesheet" href="/static/styles.css" />
+  </head>
+  <body>
+    <header class="top">
+      <div>
+        <p class="eyebrow">Home appliance repair · mock operations desk</p>
+        <h1>Tomorrow’s visit confirmation</h1>
+        <p class="sub">10 booked visits · 3 technicians · 4 waiting-list customers · visit date 30 Dec 2026</p>
+      </div>
+      <div class="actions">
+        <button id="resetBtn" class="ghost">Reset mock day</button>
+        <button id="runTestsBtn">Run 8 test cases</button>
+      </div>
+    </header>
+
+    <nav class="tabs">
+      <a href="#board">Board</a>
+      <a href="#simulate">Call simulator</a>
+      <a href="#tests">Test cases</a>
+      <a href="#schedule">Schedule</a>
+      <a href="/docs-flow">Flow</a>
+      <a href="/docs-integration">Integration</a>
+    </nav>
+
+    <section class="stats" id="stats"></section>
+
+    <section id="board" class="panel">
+      <div class="panel-head">
+        <h2>Tomorrow’s board</h2>
+        <p>PostgreSQL visits, technicians, and waiting list.</p>
+      </div>
+      <div class="grid-3" id="techBoard"></div>
+      <h3>Waiting list</h3>
+      <div id="waitlist" class="chips"></div>
+    </section>
+
+    <section id="simulate" class="panel">
+      <div class="panel-head">
+        <h2>Text / IVR simulator</h2>
+        <p>Telephony is simulated. Type a keypad digit or Hindi/English speech.</p>
+      </div>
+      <form id="simForm" class="sim-form">
+        <label>Visit
+          <select id="visitSelect"></select>
+        </label>
+        <label>First turn
+          <select id="turnType">
+            <option value="dtmf">Keypad</option>
+            <option value="speech">Speech / text</option>
+            <option value="no_answer">No answer</option>
+          </select>
+        </label>
+        <label>Customer input
+          <input id="turnValue" placeholder="1  or  Come sometime after lunch, maybe" />
+        </label>
+        <label>Follow-up speech (optional)
+          <input id="followValue" placeholder="Actually, I will not be home" />
+        </label>
+        <button type="submit">Place simulated call</button>
+      </form>
+      <pre id="simOut" class="transcript">The IVR line is idle.</pre>
+    </section>
+
+    <section id="tests" class="panel">
+      <div class="panel-head">
+        <h2>Assignment test cases</h2>
+        <p>Each case is traced as its own LangGraph run.</p>
+      </div>
+      <div id="testResults" class="test-grid"></div>
+    </section>
+
+    <section id="schedule" class="panel">
+      <div class="panel-head">
+        <h2>Final schedule by technician</h2>
+        <p>Unique constraint: one technician cannot hold the same slot twice.</p>
+      </div>
+      <table>
+        <thead>
+          <tr>
+            <th>Technician</th>
+            <th>Slot</th>
+            <th>Customer</th>
+            <th>Appliance</th>
+            <th>Status</th>
+            <th>Reason</th>
+          </tr>
+        </thead>
+        <tbody id="scheduleBody"></tbody>
+      </table>
+    </section>
+
+    <section class="panel">
+      <div class="panel-head">
+        <h2>Human handoff queue</h2>
+        <p>MongoDB decision logs where needs_human is true.</p>
+      </div>
+      <div id="humanQueue" class="human-list"></div>
+    </section>
+
+    <footer>
+      LangGraph calling → detail / RAG → decision → human handoff.
+      Relational facts live in PostgreSQL. Transcripts and agent reasoning live in MongoDB.
+    </footer>
+    <script src="/static/app.js"></script>
+  </body>
+</html>

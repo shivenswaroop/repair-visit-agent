@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Integration design · HomeFix Care</title>
+    <link rel="stylesheet" href="/static/styles.css" />
+    <style>
+      .steps { margin: 0 0 1rem; padding-left: 1.2rem; line-height: 1.6; }
+      a { color: #0f5c56; }
+      li { margin: 0.35rem 0; }
+    </style>
+  </head>
+  <body>
+    <header class="top">
+      <div>
+        <p class="eyebrow">No-code design page</p>
+        <h1>Plug-in to an existing booking platform</h1>
+      </div>
+      <a href="/" style="color:#f8f1e7">Back to desk</a>
+    </header>
+    <section class="panel">
+      <ol class="steps">
+        <li>The booking platform sends <code>visit.booked</code> and <code>visit.cancelled</code> webhooks.</li>
+        <li>The orchestrator reads tomorrow’s visits from PostgreSQL and starts a simulated or Twilio/Exotel call.</li>
+        <li>LangGraph writes the outcome back with <code>PATCH /visits/{id}</code>.</li>
+        <li>Transcripts and extracted JSON go to MongoDB. Urgent or unknown cases open a human ticket.</li>
+        <li>If the unique slot constraint fails, the write is rejected and the original booking stays.</li>
+      </ol>
+      <h2>APIs</h2>
+      <ul>
+        <li><code>GET /visits?date=tomorrow</code> — pull the 10 booked jobs and 4 wait-list rows.</li>
+        <li><code>POST /calls</code> — start an outbound confirmation call.</li>
+        <li><code>PATCH /visits/{id}</code> — write confirm, cancel, reschedule, DNC, or human_review.</li>
+        <li><code>POST /schedule/rebuild</code> — publish tomorrow’s technician board after the calling window.</li>
+        <li><code>POST /human-queue</code> — open a coordinator ticket with the one-line reason.</li>
+      </ul>
+      <h2>Webhooks</h2>
+      <ul>
+        <li><code>visit.booked</code> / <code>visit.cancelled</code> from the booking platform.</li>
+        <li><code>call.completed</code> from Twilio or Exotel, including no-answer and DTMF.</li>
+        <li><code>technician.slot.changed</code> so the unique slot lock stays in sync.</li>
+      </ul>
+      <h2>Database tables</h2>
+      <ul>
+        <li>PostgreSQL: customers, technicians, visits, waiting_list, call_responses, schedule. Unique <code>(technician_id, visit_date, slot)</code>.</li>
+        <li>MongoDB: call_transcripts, extracted_details, agent_decisions.</li>
+      </ul>
+      <h2>Failure handling</h2>
+      <ul>
+        <li>Telephony timeout → save <code>no_answer</code>, keep the slot, retry once later.</li>
+        <li>LLM / RAG timeout → human handoff; never invent a price or slot.</li>
+        <li>Unique-constraint conflict → reject the write, keep the original booking, send to a human.</li>
+        <li>Webhook retry with idempotency key = visit_id + call_sid.</li>
+        <li>If Mongo is down, still persist the call outcome in PostgreSQL and replay the transcript later.</li>
+      </ul>
+    </section>
+  </body>
+</html>

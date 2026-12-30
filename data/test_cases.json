@@ -1,0 +1,72 @@
+[
+  {
+    "id": 1,
+    "title": "Presses 7",
+    "visit_id": "V01",
+    "turns": [{"type": "dtmf", "value": "7"}],
+    "expect": {"outcome": "wrong_key", "human": true}
+  },
+  {
+    "id": 2,
+    "title": "Does not answer",
+    "visit_id": "V02",
+    "turns": [{"type": "no_answer", "value": ""}],
+    "expect": {"outcome": "no_answer", "human": false}
+  },
+  {
+    "id": 3,
+    "title": "Confirms, then says they will not be home",
+    "visit_id": "V03",
+    "turns": [
+      {"type": "dtmf", "value": "1"},
+      {"type": "speech", "value": "Actually, I will not be home"}
+    ],
+    "expect": {"outcome": "cancel", "human": false}
+  },
+  {
+    "id": 4,
+    "title": "Vague time after lunch",
+    "visit_id": "V04",
+    "turns": [
+      {"type": "dtmf", "value": "3"},
+      {"type": "speech", "value": "Come sometime after lunch, maybe"}
+    ],
+    "expect": {"outcome": "reschedule", "human": true}
+  },
+  {
+    "id": 5,
+    "title": "Asks for a slot that is already full",
+    "visit_id": "V05",
+    "turns": [
+      {"type": "dtmf", "value": "3"},
+      {"type": "speech", "value": "Please move me to 11:00-13:00 tomorrow. Landmark is Kurla market gate. AC is not cooling."}
+    ],
+    "expect": {"outcome": "reschedule", "slot_conflict": true}
+  },
+  {
+    "id": 6,
+    "title": "Burning smell",
+    "visit_id": "V06",
+    "turns": [
+      {"type": "dtmf", "value": "1"},
+      {"type": "speech", "value": "There is a burning smell from the appliance. Landmark is Juhu beach signal. Morning is fine."}
+    ],
+    "expect": {"outcome": "urgent", "human": true, "urgent": true}
+  },
+  {
+    "id": 7,
+    "title": "Asks unknown repair cost",
+    "visit_id": "V07",
+    "turns": [
+      {"type": "speech", "value": "How much will the repair cost?"}
+    ],
+    "expect": {"rag_found": false, "human": true}
+  },
+  {
+    "id": 8,
+    "title": "Do not call me again",
+    "visit_id": "V08",
+    "turns": [{"type": "speech", "value": "Do not call me again"}],
+    "expect": {"outcome": "dnc", "human": true}
+  }
+]
